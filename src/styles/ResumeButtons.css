@@ -1,0 +1,38 @@
+/* Resume Buttons Styling */
+.resume-buttons-container {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  width: 100%;
+}
+
+.resume-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1.5rem;
+  background-color: transparent;
+  color: #3E2C23;
+  border: 2px solid #C8A97E;
+  border-radius: 30px;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.resume-btn:hover {
+  background-color: #C8A97E;
+  color: #F8F5F0; /* Matching the paper color for text when hovered */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(200, 169, 126, 0.3);
+}
+
+.resume-btn:active {
+  transform: translateY(0);
+}

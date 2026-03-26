@@ -1,0 +1,215 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════
+   GLOBAL RESET
+═══════════════════════════════════════════════════════ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ═══════════════════════════════════════════════════════
+   BODY — dark elegant desk
+═══════════════════════════════════════════════════════ */
+body {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  color: #2B2B2B;
+
+  /* Warm linen-toned canvas */
+  background-color: #D9CFC5;
+  background-image:
+    radial-gradient(ellipse at 22% 14%, rgba(255,255,255,0.28) 0%, transparent 55%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+h1, h2, h3, h4, .font-serif-heading {
+  font-family: 'Playfair Display', serif;
+}
+
+/* ═══════════════════════════════════════════════════════
+   BOOK SCENE — deep 3-D perspective
+═══════════════════════════════════════════════════════ */
+.book-scene {
+  perspective: 3000px;
+  perspective-origin: 50% 48%;
+}
+
+.book-scene .book-flipbook {
+  transform-style: preserve-3d;
+  transition: filter 0.4s ease;
+}
+
+
+
+/* ═══════════════════════════════════════════════════════
+   BOOK SPINE — center leather strip
+═══════════════════════════════════════════════════════ */
+.book-spine {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    #1a1108 0%,
+    #3a2510 18%,
+    #5c3a1a 42%,
+    #3a2510 58%,
+    #2a1a0a 80%,
+    #0e0804 100%
+  );
+  z-index: 10;
+  border-left:  1px solid rgba(255,220,140,0.10);
+  border-right: 1px solid rgba(255,220,140,0.10);
+  box-shadow:
+    inset 2px 0 6px rgba(0,0,0,0.5),
+    inset -2px 0 6px rgba(0,0,0,0.5);
+  pointer-events: none;
+  border-radius: 1px;
+}
+
+/* ═══════════════════════════════════════════════════════
+   BOOK PAGE — warm paper with texture & thickness
+═══════════════════════════════════════════════════════ */
+.book-page {
+  position: relative;
+  background-color: #F8F5F0;
+  overflow: hidden;
+  border-radius: 1px 3px 3px 1px;
+
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 27px,
+      rgba(107, 79, 58, 0.05) 27px,
+      rgba(107, 79, 58, 0.05) 28px
+    );
+
+  box-shadow:
+    inset -8px 0 24px rgba(107, 79, 58, 0.12),
+    inset  0   0  1px rgba(229, 220, 211, 0.80);
+}
+
+/* Right edge — warm fold shadow toward spine */
+.book-page__edge-right {
+  pointer-events: none;
+  position: absolute;
+  top: 0; right: 0;
+  width: 44px;
+  height: 100%;
+  background: linear-gradient(
+    to left,
+    rgba(107, 79, 58, 0.22) 0%,
+    rgba(107, 79, 58, 0.08) 45%,
+    transparent              100%
+  );
+  z-index: 2;
+}
+
+/* Left edge — warm highlight (page catching light) */
+.book-page__edge-left {
+  pointer-events: none;
+  position: absolute;
+  top: 0; left: 0;
+  width: 22px;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.45) 0%,
+    transparent               100%
+  );
+  z-index: 2;
+}
+
+/* Folio label (top-right corner) */
+.book-page__label {
+  position: absolute;
+  top: 9px; right: 13px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(107, 79, 58, 0.35);
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  z-index: 3;
+  user-select: none;
+}
+
+/* ═══════════════════════════════════════════════════════
+   NAVIGATION DOTS
+═══════════════════════════════════════════════════════ */
+.book-nav-btn {
+  padding: 0.4rem 1.3rem;
+  background: rgba(248, 245, 240, 0.10);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: rgba(248, 245, 240, 0.75);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border-radius: 999px;
+  border: 1px solid rgba(248, 245, 240, 0.18);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.40);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: 'Inter', sans-serif;
+}
+
+.book-nav-btn:hover:not(:disabled) {
+  background: rgba(248, 245, 240, 0.20);
+  color: #F8F5F0;
+  border-color: rgba(200, 169, 126, 0.60);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.50);
+  transform: translateY(-1px);
+}
+
+.book-nav-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* ═══════════════════════════════════════════════════════
+   SCROLLABLE PAGE CONTENT
+═══════════════════════════════════════════════════════ */
+.page-content {
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #E5DCD3 transparent;
+}
+
+.page-content::-webkit-scrollbar       { width: 3px; }
+.page-content::-webkit-scrollbar-thumb {
+  background: #E5DCD3;
+  border-radius: 2px;
+}
+
+/* ═══════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════ */
+
+@media (max-width: 480px) {
+  .book-scene { transform: scale(0.72); transform-origin: center top; }
+}
+@media (max-width: 380px) {
+  .book-scene { transform: scale(0.58); transform-origin: center top; }
+}
